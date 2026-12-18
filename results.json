@@ -46,7 +46,11 @@
     "mAP_mean": 0.6844002092170985,
     "mAP_SD": 0.0024194212172556333,
     "rare_mAP_mean": 0.4386279200400971,
-    "macro_F1_mean": 0.6035358591771662
+    "macro_F1_mean": 0.6035358591771662,
+    "rare_mAP_SD": 0.0016885952719936828,
+    "macro_F1_SD": 0.007088030098021818,
+    "micro_F1_mean": 0.7895815965832893,
+    "micro_F1_SD": 0.0018200238802147813
   },
   "test_records": 978,
   "limits": [
@@ -61,21 +65,51 @@
       "mAP": 0.6848079491510977,
       "rare_mAP": 0.4372826037082678,
       "macro_F1": 0.6089480170688065,
-      "micro_F1": 0.7906687402799378
+      "micro_F1": 0.7906687402799378,
+      "per_class_AP": [
+        0.5261955889789461,
+        0.8537250109940954,
+        0.6739549640375702,
+        0.2178058057525861,
+        0.801567422856344,
+        0.5678464163932712,
+        0.9204000778256305,
+        0.9169683063703377
+      ]
     },
     {
       "seed": 43.0,
       "mAP": 0.6818028250687804,
       "rare_mAP": 0.43807830697257605,
       "macro_F1": 0.6061468829092554,
-      "micro_F1": 0.7905956112852665
+      "micro_F1": 0.7905956112852665,
+      "per_class_AP": [
+        0.5277036987981771,
+        0.8466190302500646,
+        0.6644077520036259,
+        0.22241154309089292,
+        0.7935423925817349,
+        0.564119679028658,
+        0.9245630257566815,
+        0.9110554790404087
+      ]
     },
     {
       "seed": 44.0,
       "mAP": 0.6865898534314178,
       "rare_mAP": 0.4405228494394475,
       "macro_F1": 0.5955126775534368,
-      "micro_F1": 0.7874804381846635
+      "micro_F1": 0.7874804381846635,
+      "per_class_AP": [
+        0.5114288074389219,
+        0.8482289009868024,
+        0.6769849889362572,
+        0.22913849804354502,
+        0.8053507155684155,
+        0.5810012428358753,
+        0.923962198161139,
+        0.9166234754803856
+      ]
     }
   ],
   "compact_checkpoint_verification": {
@@ -86,5 +120,116 @@
     "synthetic_fixed_refit_matches_original": true,
     "maximum_synthetic_parameter_difference": 0.0,
     "synthetic_tests_passed": 7
+  },
+  "dataset_summary": {
+    "indexed_records": 6563,
+    "quarantined_conflicting_records": 4,
+    "eligible_records": 6559,
+    "development_records": 5581,
+    "test_records": 978,
+    "unit": "record; patient/specimen grouping unverified",
+    "labels_may_coexist": true
+  },
+  "metric_notes": {
+    "SD": "Sample standard deviation across three seeds (ddof=1), not a patient-level confidence interval",
+    "rare_class_ids": [
+      0,
+      3,
+      5
+    ],
+    "per_class_AP_order": "Class IDs 0 through 7; same order as classifier outputs",
+    "F1_threshold": 0.3,
+    "AP": "Score-based average precision; not classification accuracy"
+  },
+  "class_results": [
+    {
+      "class_id": 0,
+      "class_name": "golgi",
+      "display_name": "Golgi",
+      "development_positives": 96,
+      "test_positives": 20,
+      "test_prevalence": 0.02044989775051125,
+      "AP_mean": 0.5217760317386817,
+      "AP_SD": 0.008992629584213395
+    },
+    {
+      "class_id": 1,
+      "class_name": "homogeneous",
+      "display_name": "Homogeneous",
+      "development_positives": 1445,
+      "test_positives": 325,
+      "test_prevalence": 0.3323108384458078,
+      "AP_mean": 0.8495243140769875,
+      "AP_SD": 0.0037258974609214925
+    },
+    {
+      "class_id": 2,
+      "class_name": "nucleolar",
+      "display_name": "Nucleolar",
+      "development_positives": 590,
+      "test_positives": 91,
+      "test_prevalence": 0.09304703476482618,
+      "AP_mean": 0.6717825683258177,
+      "AP_SD": 0.00656400788857057
+    },
+    {
+      "class_id": 3,
+      "class_name": "nuclear_dot",
+      "display_name": "Nuclear dot",
+      "development_positives": 241,
+      "test_positives": 38,
+      "test_prevalence": 0.03885480572597137,
+      "AP_mean": 0.223118615629008,
+      "AP_SD": 0.005699337007144548
+    },
+    {
+      "class_id": 4,
+      "class_name": "centromere",
+      "display_name": "Centromere",
+      "development_positives": 527,
+      "test_positives": 86,
+      "test_prevalence": 0.08793456032719836,
+      "AP_mean": 0.8001535103354981,
+      "AP_SD": 0.006029799698323008
+    },
+    {
+      "class_id": 5,
+      "class_name": "nuclear_membrane_peripheral",
+      "display_name": "Nuclear membrane / peripheral",
+      "development_positives": 326,
+      "test_positives": 47,
+      "test_prevalence": 0.04805725971370143,
+      "AP_mean": 0.5709891127526014,
+      "AP_SD": 0.00886872056440489
+    },
+    {
+      "class_id": 6,
+      "class_name": "cytoplasm_mitochondria",
+      "display_name": "Cytoplasm / mitochondria",
+      "development_positives": 2215,
+      "test_positives": 329,
+      "test_prevalence": 0.33640081799591004,
+      "AP_mean": 0.9229751005811503,
+      "AP_SD": 0.002250178902548651
+    },
+    {
+      "class_id": 7,
+      "class_name": "speckled_granular_dfs70",
+      "display_name": "Speckled / granular / DFS70",
+      "development_positives": 3488,
+      "test_positives": 625,
+      "test_prevalence": 0.6390593047034765,
+      "AP_mean": 0.914882420297044,
+      "AP_SD": 0.0033187100840490844
+    }
+  ],
+  "documentation_provenance": {
+    "sources": [
+      "Completed-study final_summary.csv",
+      "Completed-study final_per_class.csv",
+      "Completed-study class_distribution.csv"
+    ],
+    "operation": "Export aggregate results and render a figure; no new training or prediction scoring",
+    "graph": "results.svg"
   }
 }
