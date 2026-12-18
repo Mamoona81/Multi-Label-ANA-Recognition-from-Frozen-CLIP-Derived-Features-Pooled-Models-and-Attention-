@@ -1,0 +1,1 @@
+# Multi-Label-ANA-Recognition-from-Frozen-CLIP-Derived-Features-Pooled-Models-and-Attention-
