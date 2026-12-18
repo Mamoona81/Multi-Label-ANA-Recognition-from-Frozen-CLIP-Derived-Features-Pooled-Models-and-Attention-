@@ -1,0 +1,90 @@
+{
+  "primary_model": "pooled MLP; chosen on development evidence, not a best-test-seed selection",
+  "config": {
+    "name": "B3c_pooled_mlp",
+    "kind": "neural",
+    "architecture": "pooled_mlp",
+    "representation": "cls_mean",
+    "loss": "bce",
+    "preprocessing": "P1",
+    "seed": 42,
+    "cohort": "primary"
+  },
+  "settings": {
+    "epochs": 22,
+    "dropout": 0.3,
+    "weight_decay": 0.01
+  },
+  "optimizer": {
+    "name": "AdamW",
+    "learning_rate": 0.0001,
+    "batch_size": 32,
+    "gradient_clip_norm": 1.0,
+    "hidden_size": 256
+  },
+  "input_shape": [
+    257,
+    1024
+  ],
+  "pooling": "Per-token L2; concatenate CLS and mean patches, then training-fitted pooled-coordinate scaling",
+  "hidden_units": 256,
+  "outputs": "Eight independent sigmoid outputs",
+  "threshold": 0.3,
+  "training_records": 5581,
+  "parameters": 526600,
+  "named_seeds": [
+    42,
+    43,
+    44
+  ],
+  "effective_refit_seeds": [
+    59,
+    60,
+    61
+  ],
+  "final_test": {
+    "mAP_mean": 0.6844002092170985,
+    "mAP_SD": 0.0024194212172556333,
+    "rare_mAP_mean": 0.4386279200400971,
+    "macro_F1_mean": 0.6035358591771662
+  },
+  "test_records": 978,
+  "limits": [
+    "Historically exposed test cohort",
+    "Patient/specimen grouping unverified",
+    "Source arrays and weights are not redistributed"
+  ],
+  "release_scope": "Compact selected-model implementation; historical metrics, not a rerun or full selection workflow",
+  "per_seed": [
+    {
+      "seed": 42.0,
+      "mAP": 0.6848079491510977,
+      "rare_mAP": 0.4372826037082678,
+      "macro_F1": 0.6089480170688065,
+      "micro_F1": 0.7906687402799378
+    },
+    {
+      "seed": 43.0,
+      "mAP": 0.6818028250687804,
+      "rare_mAP": 0.43807830697257605,
+      "macro_F1": 0.6061468829092554,
+      "micro_F1": 0.7905956112852665
+    },
+    {
+      "seed": 44.0,
+      "mAP": 0.6865898534314178,
+      "rare_mAP": 0.4405228494394475,
+      "macro_F1": 0.5955126775534368,
+      "micro_F1": 0.7874804381846635
+    }
+  ],
+  "compact_checkpoint_verification": {
+    "development_probe_predictions_checked": 24,
+    "maximum_probability_error": 1.7881393432617188e-07,
+    "test_set_scored": false,
+    "new_ANA_training": false,
+    "synthetic_fixed_refit_matches_original": true,
+    "maximum_synthetic_parameter_difference": 0.0,
+    "synthetic_tests_passed": 7
+  }
+}

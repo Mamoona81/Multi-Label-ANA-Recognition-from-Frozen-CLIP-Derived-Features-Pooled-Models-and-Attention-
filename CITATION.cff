@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Cite this software when using the compact selected-model implementation."
+title: "ANA Recognition: Selected Pooled MLP from Frozen Visual Features"
+type: software
+authors:
+  - family-names: "Nisar"
+    given-names: "Mamoona"
+version: 0.3.0
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/Mamoona81/Multi-Label-ANA-Recognition-from-Frozen-CLIP-Derived-Features-Pooled-Models-and-Attention-"
