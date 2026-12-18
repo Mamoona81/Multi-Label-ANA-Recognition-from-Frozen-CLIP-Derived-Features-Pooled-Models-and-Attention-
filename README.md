@@ -1,6 +1,6 @@
 # ANA recognition — selected pooled MLP
 
-**One model, no experiment folders.** This repository contains the primary classifier with the highest measured final test mAP in Mamoona Nisar's frozen-feature ANA study.
+** This repository contains the primary classifier with the highest measured final test mAP in Mamoona Nisar's frozen-feature ANA study.
 
 | Final test metric | Three-seed result |
 |---|---:|
